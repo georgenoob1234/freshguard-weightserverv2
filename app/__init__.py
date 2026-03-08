@@ -1,0 +1,2 @@
+"""WeightServer application package."""
+
