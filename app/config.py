@@ -33,6 +33,8 @@ class Settings(BaseSettings):
     log_publish_suppressed: bool = Field(
         False, alias="LOG_PUBLISH_SUPPRESSED"
     )
+    # When false, GET /health returns ok even if the serial device is not open (e.g. Docker without USB).
+    health_require_serial: bool = Field(True, alias="HEALTH_REQUIRE_SERIAL")
 
 
 def get_settings() -> Settings:

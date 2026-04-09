@@ -18,6 +18,8 @@ def create_router(service: WeightService) -> APIRouter:
 
     @router.get("/health", response_model=HealthResponse)
     def health() -> HealthResponse:
+        if not service.settings.health_require_serial:
+            return HealthResponse(status="ok")
         if service.serial_connected:
             return HealthResponse(status="ok")
         raise HTTPException(status_code=503, detail="Serial connection unavailable")
